@@ -14,7 +14,7 @@ A bespoke gift-hamper boutique: curated hampers, a 3D build-your-own studio, sen
 | Motion & 3D | Framer Motion (`MotionConfig reducedMotion="user"`), React Three Fiber + drei + three, CSS 2.5D fallback |
 | Database | **PostgreSQL** (Neon / Supabase compatible) via **Prisma 7** (`@prisma/adapter-pg`) |
 | Auth | NextAuth v4 Credentials, JWT in HTTP-only cookie, `role` (`USER`/`ADMIN`) stored in DB |
-| AI | Server-only `/api/ai/*` → Anthropic Claude (`ANTHROPIC_API_KEY`) or OpenAI (`OPENAI_API_KEY`), deterministic local fallback |
+| AI | Server-only `/api/ai/*` → Google Gemini (`GEMINI_API_KEY`, model `gemini-3.5-flash` with automatic fallback to `gemini-flash-lite-latest`, overridable via `GEMINI_MODEL`) with JSON-schema output; deterministic local fallback when no key is set |
 | Validation | zod schemas shared by forms and API routes (`src/lib/validation.ts`) |
 
 ## Getting started
@@ -23,7 +23,7 @@ Requires **Node ≥ 20.19** (Prisma 7). A project-local Node 22 is installed as 
 
 ```bash
 npm install
-cp .env.example .env          # fill DATABASE_URL (+ DIRECT_URL), NEXTAUTH_SECRET, optional AI key
+cp .env.example .env          # fill DATABASE_URL (+ DIRECT_URL), NEXTAUTH_SECRET, optional GEMINI_API_KEY
 npm run db:deploy             # apply migrations (or `npm run db:migrate` in development)
 npm run db:seed               # 17 hampers, 43 items, 3 boxes, users, sample reviews
 npm run dev                   # http://localhost:3000
@@ -98,7 +98,7 @@ See `PLAN.md` for the build order and `CLAUDE.md` for project rules.
 ## Deploying (Vercel + Neon)
 
 1. Create a Neon database. Set `DATABASE_URL` (pooled) and `DIRECT_URL` (direct).
-2. Set `NEXTAUTH_SECRET` (`openssl rand -base64 32`), `NEXTAUTH_URL` (your domain) and optionally `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` in Vercel project env.
+2. Set `NEXTAUTH_SECRET` (`openssl rand -base64 32`), `NEXTAUTH_URL` (your domain) and optionally `GEMINI_API_KEY` in Vercel project env.
 3. Run `npm run db:deploy && npm run db:seed` once against the production DB.
 4. Never commit `.env`. Rotate any key that was ever pasted into a chat or log.
 

@@ -1,77 +1,72 @@
 import "server-only";
-import Anthropic from "@anthropic-ai/sdk";
-import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
+import { GoogleGenAI } from "@google/genai";
 import { z } from "zod";
 import { GIFT_MESSAGE_MAX } from "./rules";
 
 /**
- * AI helpers. Keys are read only from server env. Provider order:
- *   ANTHROPIC_API_KEY → Claude (structured outputs)
- *   OPENAI_API_KEY    → OpenAI chat completions (JSON schema)
- *   neither           → deterministic local fallback (clearly labelled as non-AI in the UI)
- * All model output is re-validated (length/shape) before it reaches the client.
+ * AI helpers. The key is read only from server env (never exposed to the client).
+ *   GEMINI_API_KEY set → Google Gemini (JSON output constrained by a schema)
+ *   not set / error    → deterministic local fallback (clearly labelled as non-AI in the UI)
+ * All model output is re-validated (shape + length) before it reaches the client.
  */
 
-export type AiSource = "anthropic" | "openai" | "local";
+export type AiSource = "gemini" | "local";
 
-const CLAUDE_MODEL = process.env.ANTHROPIC_MODEL || "claude-opus-5-5";
-const OPENAI_MODEL = process.env.OPENAI_MODEL || "gpt-4o-mini";
+// Primary model, then a fast fallback if the primary is overloaded (503), rate-limited (429) or retired (404).
+const GEMINI_MODELS = [process.env.GEMINI_MODEL || "gemini-3.5-flash", "gemini-flash-lite-latest"].filter(
+  (m, i, all) => all.indexOf(m) === i,
+);
 
 export function aiProvider(): AiSource {
-  if (process.env.ANTHROPIC_API_KEY) return "anthropic";
-  if (process.env.OPENAI_API_KEY) return "openai";
-  return "local";
+  return process.env.GEMINI_API_KEY ? "gemini" : "local";
 }
 
-let anthropic: Anthropic | null = null;
-function claude(): Anthropic {
-  anthropic ??= new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, timeout: 45_000, maxRetries: 1 });
-  return anthropic;
+let gemini: GoogleGenAI | null = null;
+function client(): GoogleGenAI {
+  // One retry per model; we fall through to the next model instead of waiting on long backoffs.
+  gemini ??= new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, httpOptions: { retryOptions: { attempts: 2 } } });
+  return gemini;
 }
 
-async function claudeJson<T extends z.ZodType>(schema: T, system: string, prompt: string): Promise<z.infer<T> | null> {
-  const response = await claude().beta.messages.parse({
-    model: CLAUDE_MODEL,
-    max_tokens: 4000,
-    betas: ["server-side-fallback-2026-07-01"],
-    fallbacks: "default",
-    output_config: { effort: "low", format: betaZodOutputFormat(schema) },
-    system,
-    messages: [{ role: "user", content: prompt }],
+async function geminiJson<T extends z.ZodType>(schema: T, system: string, prompt: string): Promise<z.infer<T> | null> {
+  let lastError: unknown;
+  for (const [i, model] of GEMINI_MODELS.entries()) {
+    try {
+      // Give the primary model a shorter window so a busy model doesn't stall the user.
+      return await geminiJsonWith(model, schema, system, prompt, i === 0 ? 12_000 : 20_000);
+    } catch (err) {
+      lastError = err;
+      console.warn(`[ai] ${model} unavailable, trying next:`, err instanceof Error ? err.message.slice(0, 120) : "error");
+    }
+  }
+  throw lastError;
+}
+
+async function geminiJsonWith<T extends z.ZodType>(model: string, schema: T, system: string, prompt: string, timeoutMs: number): Promise<z.infer<T> | null> {
+  const response = await client().models.generateContent({
+    model,
+    contents: prompt,
+    config: {
+      systemInstruction: system,
+      responseMimeType: "application/json",
+      responseJsonSchema: z.toJSONSchema(schema),
+      abortSignal: AbortSignal.timeout(timeoutMs),
+    },
   });
-  if (response.stop_reason === "refusal") return null;
-  return (response.parsed_output as z.infer<T> | null) ?? null;
-}
-
-async function openAiJson<T extends z.ZodType>(schema: T, name: string, system: string, prompt: string): Promise<z.infer<T> | null> {
-  const res = await fetch("https://api.openai.com/v1/chat/completions", {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${process.env.OPENAI_API_KEY}` },
-    body: JSON.stringify({
-      model: OPENAI_MODEL,
-      messages: [
-        { role: "system", content: system },
-        { role: "user", content: prompt },
-      ],
-      response_format: { type: "json_schema", json_schema: { name, strict: true, schema: z.toJSONSchema(schema) } },
-    }),
-    signal: AbortSignal.timeout(30_000),
-  });
-  if (!res.ok) throw new Error(`OpenAI error ${res.status}`);
-  const data = (await res.json()) as { choices?: Array<{ message?: { content?: string } }> };
-  const text = data.choices?.[0]?.message?.content;
+  const text = response.text;
   if (!text) return null;
   const parsed = schema.safeParse(JSON.parse(text));
   return parsed.success ? parsed.data : null;
 }
 
 async function generateJson<T extends z.ZodType>(schema: T, name: string, system: string, prompt: string) {
-  const provider = aiProvider();
-  try {
-    if (provider === "anthropic") return { data: await claudeJson(schema, system, prompt), source: provider };
-    if (provider === "openai") return { data: await openAiJson(schema, name, system, prompt), source: provider };
-  } catch (err) {
-    console.error(`[ai] ${provider} ${name} failed:`, err instanceof Error ? err.message : err);
+  if (aiProvider() === "gemini") {
+    try {
+      return { data: await geminiJson(schema, system, prompt), source: "gemini" as const };
+    } catch (err) {
+      // Log the failure type only — never the key or full request.
+      console.error(`[ai] gemini ${name} failed:`, err instanceof Error ? err.message.slice(0, 200) : "unknown error");
+    }
   }
   return { data: null, source: "local" as const };
 }
