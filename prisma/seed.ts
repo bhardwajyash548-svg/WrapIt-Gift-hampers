@@ -85,6 +85,22 @@ async function main() {
     await db.hamper.update({ where: { id: a.hamperId }, data: { ratingAvg: a._avg.rating ?? 0, ratingCount: a._count._all } });
   }
 
+  // Demo occasion reminders for the USER account (relative to today so some are always "upcoming").
+  if ((await db.reminder.count({ where: { userId: user.id } })) === 0) {
+    const inDays = (n: number) => {
+      const d = new Date();
+      d.setUTCDate(d.getUTCDate() + n);
+      return new Date(Date.UTC(d.getUTCFullYear() - 30, d.getUTCMonth(), d.getUTCDate()));
+    };
+    await db.reminder.createMany({
+      data: [
+        { userId: user.id, title: "Ma's birthday", occasion: "Birthday", date: inDays(12), recurring: true, notes: "Loves dark chocolate and Darjeeling" },
+        { userId: user.id, title: "Rohan & Isha's anniversary", occasion: "Anniversary", date: inDays(38), recurring: true },
+        { userId: user.id, title: "Dad's birthday", occasion: "Birthday", date: inDays(140), recurring: true },
+      ],
+    });
+  }
+
   const counts = {
     hampers: await db.hamper.count(),
     items: await db.item.count(),
