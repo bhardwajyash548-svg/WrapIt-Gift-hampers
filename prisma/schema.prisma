@@ -1,0 +1,244 @@
+// WrapIt data model. Money is stored as whole Indian Rupees (Int).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum ItemShape {
+  BOX
+  JAR
+  TIN
+  BAR
+  BOTTLE
+  CANDLE
+  POUCH
+}
+
+enum CartKind {
+  READY
+  CUSTOM
+}
+
+enum OrderStatus {
+  PENDING_PAYMENT
+  PAID
+  PREPARING
+  DISPATCHED
+  DELIVERED
+  CANCELLED
+}
+
+model User {
+  id           String     @id @default(cuid())
+  name         String
+  email        String     @unique
+  passwordHash String
+  role         Role       @default(USER)
+  phone        String?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  cartItems    CartItem[]
+  orders       Order[]
+  reviews      Review[]
+  reminders    Reminder[]
+}
+
+model Hamper {
+  id          String         @id @default(cuid())
+  slug        String         @unique
+  name        String
+  tagline     String
+  description String
+  price       Int
+  imageUrl    String
+  category    String
+  occasions   String[]
+  featured    Boolean        @default(false)
+  isActive    Boolean        @default(true)
+  ratingAvg   Float          @default(0)
+  ratingCount Int            @default(0)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  items       HamperItem[]
+  reviews     Review[]
+  summary     ReviewSummary?
+  cartItems   CartItem[]
+
+  @@index([category])
+  @@index([isActive, price])
+}
+
+model Item {
+  id          String              @id @default(cuid())
+  slug        String              @unique
+  name        String
+  description String
+  category    String
+  price       Int
+  imageUrl    String
+  shape       ItemShape           @default(BOX)
+  accentHex   String              @default("#B68D40")
+  isActive    Boolean             @default(true)
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+  hampers     HamperItem[]
+  cartUses    CartItemComponent[]
+
+  @@index([category])
+}
+
+model HamperItem {
+  hamperId String
+  itemId   String
+  quantity Int    @default(1)
+  hamper   Hamper @relation(fields: [hamperId], references: [id], onDelete: Cascade)
+  item     Item   @relation(fields: [itemId], references: [id], onDelete: Restrict)
+
+  @@id([hamperId, itemId])
+}
+
+model BoxType {
+  id          String     @id @default(cuid())
+  slug        String     @unique
+  name        String
+  description String
+  material    String
+  price       Int
+  imageUrl    String
+  colorHex    String
+  accentHex   String
+  isActive    Boolean    @default(true)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  cartItems   CartItem[]
+}
+
+model CartItem {
+  id         String              @id @default(cuid())
+  userId     String
+  kind       CartKind
+  hamperId   String?
+  boxTypeId  String?
+  quantity   Int                 @default(1)
+  customName String?
+  createdAt  DateTime            @default(now())
+  user       User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  hamper     Hamper?             @relation(fields: [hamperId], references: [id], onDelete: Cascade)
+  boxType    BoxType?            @relation(fields: [boxTypeId], references: [id], onDelete: Cascade)
+  components CartItemComponent[]
+
+  @@index([userId])
+}
+
+model CartItemComponent {
+  cartItemId String
+  itemId     String
+  slot       Int
+  cartItem   CartItem @relation(fields: [cartItemId], references: [id], onDelete: Cascade)
+  item       Item     @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@id([cartItemId, itemId])
+}
+
+model Order {
+  id                String           @id @default(cuid())
+  number            String           @unique
+  userId            String
+  status            OrderStatus      @default(PENDING_PAYMENT)
+  // Buyer (billing) address — may differ from every recipient address.
+  billingName       String
+  billingLine1      String
+  billingCity       String
+  billingPincode    String
+  // Totals (INR). perRecipientSubtotal = sum of lines; total = recipients × (subtotal + delivery).
+  perRecipientTotal Int
+  deliveryFeeEach   Int
+  total             Int
+  paymentRef        String?
+  cardLast4         String?
+  paidAt            DateTime?
+  createdAt         DateTime         @default(now())
+  user              User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lines             OrderLine[]
+  recipients        OrderRecipient[]
+
+  @@index([userId, createdAt])
+}
+
+model OrderLine {
+  id         String   @id @default(cuid())
+  orderId    String
+  kind       CartKind
+  name       String
+  imageUrl   String
+  unitPrice  Int
+  quantity   Int
+  // Snapshot of contents at time of purchase: [{ name, price }]
+  components Json
+  order      Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+}
+
+model OrderRecipient {
+  id           String   @id @default(cuid())
+  orderId      String
+  name         String
+  phone        String
+  line1        String
+  line2        String?
+  city         String
+  state        String?
+  pincode      String
+  deliveryDate DateTime @db.Date
+  giftMessage  String   @db.VarChar(200)
+  subtotal     Int
+  deliveryFee  Int
+  order        Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  userId    String
+  hamperId  String
+  rating    Int
+  body      String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  hamper    Hamper   @relation(fields: [hamperId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, hamperId])
+  @@index([hamperId, createdAt])
+}
+
+model ReviewSummary {
+  hamperId    String   @id
+  summary     String
+  tags        String[]
+  reviewCount Int
+  source      String
+  generatedAt DateTime @default(now())
+  hamper      Hamper   @relation(fields: [hamperId], references: [id], onDelete: Cascade)
+}
+
+model Reminder {
+  id        String   @id @default(cuid())
+  userId    String
+  title     String
+  occasion  String
+  date      DateTime @db.Date
+  recurring Boolean  @default(true)
+  notes     String?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, date])
+}

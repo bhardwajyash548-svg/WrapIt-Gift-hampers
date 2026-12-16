@@ -1,0 +1,167 @@
+// Seed catalog. Every image is real studio/product photography from Unsplash (verified to resolve).
+import { unsplash } from "../src/lib/rules";
+
+type Shape = "BOX" | "JAR" | "TIN" | "BAR" | "BOTTLE" | "CANDLE" | "POUCH";
+
+export const boxTypes = [
+  {
+    slug: "signature-kraft",
+    name: "Signature Kraft Box",
+    material: "Recycled kraft board, cotton ribbon",
+    description: "Our everyday classic — sturdy recycled kraft board lined with tissue and finished with a hand-tied cotton ribbon.",
+    price: 249,
+    imageUrl: unsplash("1513201099705-a9746e1e201f"),
+    colorHex: "#C8A27A",
+    accentHex: "#B23A48",
+  },
+  {
+    slug: "noir-lacquer",
+    name: "Noir Lacquer Box",
+    material: "Matte black rigid board, satin lining",
+    description: "A rigid matte-black presentation box with a satin-lined interior and magnetic lid. Quietly dramatic.",
+    price: 649,
+    imageUrl: unsplash("1608755728617-aefab37d2edd"),
+    colorHex: "#22201E",
+    accentHex: "#B68D40",
+  },
+  {
+    slug: "gilded-atelier",
+    name: "Gilded Atelier Chest",
+    material: "Linen-wrapped keepsake chest, gold-foil bow",
+    description: "A linen-wrapped keepsake chest with gold-foil detailing, made to be kept long after the gift is unwrapped.",
+    price: 1199,
+    imageUrl: unsplash("1607344645866-009c320b63e0"),
+    colorHex: "#EDE3D2",
+    accentHex: "#B68D40",
+  },
+] as const;
+
+export const items: Array<{
+  slug: string; name: string; category: string; price: number; photo: string; shape: Shape; accentHex: string; description: string;
+}> = [
+  // Chocolates
+  { slug: "truffle-assortment", name: "Hand-Painted Truffle Assortment", category: "Chocolates", price: 1290, photo: "1481391319762-47dff72954d9", shape: "BOX", accentHex: "#3B2A22", description: "Sixteen hand-painted ganache truffles in a jewel-box tray." },
+  { slug: "white-almond-slab", name: "White Chocolate & Almond Slab", category: "Chocolates", price: 590, photo: "1548907040-4baa42d10919", shape: "BAR", accentHex: "#F1E8D8", description: "Creamy cocoa-butter white chocolate studded with roasted almonds." },
+  { slug: "dark-shards", name: "72% Single-Origin Dark Shards", category: "Chocolates", price: 690, photo: "1511381939415-e44015466834", shape: "POUCH", accentHex: "#2A1A14", description: "Hand-broken shards of single-origin 72% dark chocolate." },
+  { slug: "gianduja-bar", name: "Gianduja Hazelnut Bar", category: "Chocolates", price: 450, photo: "1542843137-8791a6904d14", shape: "BAR", accentHex: "#5A3A26", description: "Silky Piedmont-style hazelnut chocolate with whole nuts." },
+  { slug: "sea-salt-trio", name: "Sea-Salt Dark Bar Trio", category: "Chocolates", price: 790, photo: "1610450949065-1f2841536c88", shape: "BAR", accentHex: "#3A2620", description: "Three bars of dark chocolate finished with flaked sea salt." },
+  { slug: "praline-box", name: "Belgian Praline Box", category: "Chocolates", price: 1150, photo: "1599599810769-bcde5a160d32", shape: "BOX", accentHex: "#6B4430", description: "Twelve praline-filled bonbons in milk and dark couverture." },
+  { slug: "florentine-bark", name: "Candied Orange Florentine Bark", category: "Chocolates", price: 650, photo: "1606312619070-d48b4c652a52", shape: "POUCH", accentHex: "#4A2C1E", description: "Dark chocolate bark with candied orange peel and pistachio." },
+  { slug: "milk-squares", name: "Classic Milk Chocolate Squares", category: "Chocolates", price: 420, photo: "1575377427642-087cf684f29d", shape: "BAR", accentHex: "#7A4E35", description: "Smooth 38% milk chocolate tablets, wrapped by hand." },
+  // Tea & Coffee
+  { slug: "darjeeling-tin", name: "Darjeeling First Flush Tin", category: "Tea & Coffee", price: 890, photo: "1564890369478-c89ca6d9cde9", shape: "TIN", accentHex: "#8A6A4A", description: "Spring-picked Darjeeling with a bright muscatel finish." },
+  { slug: "rooibos-botanicals", name: "Rooibos & Botanicals Loose Leaf", category: "Tea & Coffee", price: 640, photo: "1571934811356-5cc061b6821f", shape: "TIN", accentHex: "#9A4A2A", description: "Caffeine-free rooibos blended with rose, cornflower and orange." },
+  { slug: "earl-grey-tin", name: "Earl Grey Cream Tin", category: "Tea & Coffee", price: 720, photo: "1544787219-7f47ccb76574", shape: "TIN", accentHex: "#2F3A4A", description: "Assam and Ceylon scented with bergamot and vanilla." },
+  { slug: "ceremonial-matcha", name: "Ceremonial Grade Matcha", category: "Tea & Coffee", price: 1490, photo: "1515823064-d6e0c04616a7", shape: "TIN", accentHex: "#6E8A3A", description: "Stone-ground Uji matcha for whisking or lattes." },
+  { slug: "silk-sachets", name: "Silk Pyramid Tea Sachets", category: "Tea & Coffee", price: 560, photo: "1576092768241-dec231879fc3", shape: "BOX", accentHex: "#C9B58C", description: "Twenty biodegradable silk sachets of whole-leaf blends." },
+  { slug: "estate-beans", name: "Single-Estate Coffee Beans", category: "Tea & Coffee", price: 780, photo: "1610632380989-680fe40816c6", shape: "POUCH", accentHex: "#3A2418", description: "Medium-roast Arabica from a single Chikmagalur estate." },
+  { slug: "espresso-kit", name: "Espresso Ritual Kit", category: "Tea & Coffee", price: 1690, photo: "1511920170033-f8396924c348", shape: "BOX", accentHex: "#2B2522", description: "Espresso roast, tamper and a pair of ceramic demitasse cups." },
+  { slug: "latte-blend", name: "Barista Latte Blend", category: "Tea & Coffee", price: 690, photo: "1509042239860-f550ce710b93", shape: "POUCH", accentHex: "#6A4A34", description: "A chocolatey blend roasted to shine through milk." },
+  { slug: "drinking-chocolate", name: "Artisan Drinking Chocolate", category: "Tea & Coffee", price: 620, photo: "1557142046-c704a3adf364", shape: "TIN", accentHex: "#4A2E22", description: "Shaved 64% chocolate for thick, velvety hot chocolate." },
+  // Pantry
+  { slug: "wildflower-honey", name: "Wildflower Raw Honey", category: "Pantry", price: 540, photo: "1558642452-9d2a7deb7f62", shape: "JAR", accentHex: "#C98A2A", description: "Unfiltered Himalayan wildflower honey with a wooden dipper." },
+  { slug: "olive-oil", name: "Cold-Pressed Olive Oil", category: "Pantry", price: 990, photo: "1474979266404-7eaacbcd87c5", shape: "BOTTLE", accentHex: "#8A8A2A", description: "Early-harvest extra virgin olive oil, peppery and green." },
+  { slug: "aged-cheddar", name: "Aged Farmhouse Cheddar", category: "Pantry", price: 860, photo: "1486297678162-eb2a19b0a32d", shape: "BOX", accentHex: "#E3C27A", description: "Eighteen-month clothbound cheddar, wax sealed." },
+  { slug: "blue-fig-pairing", name: "Blue Cheese & Fig Pairing", category: "Pantry", price: 1180, photo: "1452195100486-9cc805987862", shape: "BOX", accentHex: "#7A8A9A", description: "Creamy blue with a jar of slow-cooked fig preserve." },
+  { slug: "roasted-almonds", name: "Rosemary Roasted Almonds", category: "Pantry", price: 480, photo: "1508061253366-f7da158b6d46", shape: "JAR", accentHex: "#9A6A44", description: "California almonds slow-roasted with rosemary and sea salt." },
+  { slug: "spice-atelier", name: "Spice Atelier Collection", category: "Pantry", price: 920, photo: "1532336414038-cf19250c5757", shape: "BOX", accentHex: "#B2562A", description: "Six whole spices from the Malabar coast in glass vials." },
+  { slug: "smoked-paprika-set", name: "Smoked Paprika & Chilli Set", category: "Pantry", price: 560, photo: "1606914501449-5a96b6ce24ca", shape: "JAR", accentHex: "#A23A1E", description: "Oak-smoked paprika, Kashmiri chilli and chipotle flakes." },
+  // Bakery & Sweets
+  { slug: "parisian-macarons", name: "Parisian Macarons (12)", category: "Bakery & Sweets", price: 1050, photo: "1569864358642-9d1684040f43", shape: "BOX", accentHex: "#E8B4B0", description: "Twelve almond macarons: rose, pistachio, salted caramel, vanilla." },
+  { slug: "macaron-tower", name: "Pastel Macaron Tower", category: "Bakery & Sweets", price: 690, photo: "1558024920-b41e1887dc32", shape: "BOX", accentHex: "#B8D8C0", description: "A stacked trio of oversized pastel macarons." },
+  { slug: "brown-butter-cookies", name: "Brown Butter Chocolate Chip Cookies", category: "Bakery & Sweets", price: 520, photo: "1499636136210-6f4ee915583e", shape: "TIN", accentHex: "#8A5A34", description: "Chewy brown-butter cookies with dark chocolate pools." },
+  { slug: "butter-cookie-tin", name: "Heritage Butter Cookie Tin", category: "Bakery & Sweets", price: 590, photo: "1558961363-fa8fdf82db35", shape: "TIN", accentHex: "#C8A06A", description: "Crisp, golden Danish-style butter cookies in a keepsake tin." },
+  { slug: "brioche-loaf", name: "Artisan Brioche Loaf", category: "Bakery & Sweets", price: 380, photo: "1608198093002-ad4e005484ec", shape: "BOX", accentHex: "#C08A4A", description: "Slow-fermented, butter-rich brioche baked the morning of dispatch." },
+  { slug: "panna-cotta-jars", name: "Strawberry Panna Cotta Jars", category: "Bakery & Sweets", price: 640, photo: "1488477181946-6428a0291777", shape: "JAR", accentHex: "#E8D8D0", description: "Vanilla bean panna cotta under macerated strawberries (chilled)." },
+  // Candles & Home
+  { slug: "fig-cedar-candle", name: "Fig & Cedar Soy Candle", category: "Candles & Home", price: 1190, photo: "1602874801007-bd458bb1b8b6", shape: "CANDLE", accentHex: "#5A5A52", description: "Hand-poured soy wax with green fig and cedarwood. 45-hour burn." },
+  { slug: "amber-candle-duo", name: "Amber Glass Candle Duo", category: "Candles & Home", price: 1450, photo: "1572726729207-a78d6feb18d7", shape: "CANDLE", accentHex: "#8A5A2A", description: "Two amber-glass candles: vetiver & smoke, neroli & tea." },
+  { slug: "sandalwood-candle", name: "Mysore Sandalwood Candle", category: "Candles & Home", price: 1290, photo: "1605651202774-7d573fd3f12d", shape: "CANDLE", accentHex: "#E8DCC8", description: "Creamy sandalwood and cardamom in a reusable glass vessel." },
+  { slug: "hearth-candle", name: "Hearth Ceramic Candle", category: "Candles & Home", price: 990, photo: "1603006905003-be475563bc59", shape: "CANDLE", accentHex: "#6A6A64", description: "Smoked oud and tonka poured into a stoneware vessel." },
+  // Wellness
+  { slug: "lavender-soaps", name: "Lavender Cold-Process Soaps", category: "Wellness", price: 540, photo: "1600857544200-b2f666a9a2ec", shape: "BAR", accentHex: "#B8A8C8", description: "Three cold-process bars with French lavender and oat milk." },
+  { slug: "botanical-soap-stack", name: "Botanical Soap Stack", category: "Wellness", price: 620, photo: "1607006344380-b6775a0824a7", shape: "BAR", accentHex: "#C8C0D0", description: "Charcoal, rose clay and kaolin bars tied with twine." },
+  { slug: "rosehip-oil", name: "Rosehip Facial Oil", category: "Wellness", price: 1390, photo: "1608571423902-eed4a5ad8108", shape: "BOTTLE", accentHex: "#A0602A", description: "Cold-pressed rosehip seed oil with sea buckthorn." },
+  { slug: "jojoba-serum", name: "Golden Jojoba Serum", category: "Wellness", price: 1250, photo: "1617897903246-719242758050", shape: "BOTTLE", accentHex: "#D8A84A", description: "Jojoba and squalane for a soft, luminous finish." },
+  { slug: "ritual-skincare-set", name: "Ritual Skincare Set", category: "Wellness", price: 2190, photo: "1612817288484-6f916006741a", shape: "BOX", accentHex: "#4A5A4A", description: "Cleanser, toner and balm in apothecary glass." },
+  { slug: "bath-body-duo", name: "Bath & Body Duo", category: "Wellness", price: 1090, photo: "1631729371254-42c2892f0e6e", shape: "BOTTLE", accentHex: "#F2EEE8", description: "White tea body wash and lotion in refillable bottles." },
+  // Bar & Florals
+  { slug: "seasonal-posy", name: "Seasonal Garden Posy", category: "Bar & Florals", price: 1490, photo: "1487530811176-3780de880c2d", shape: "BOX", accentHex: "#D88A8A", description: "A hand-tied posy of garden roses and seasonal stems." },
+  { slug: "botanical-spritz", name: "Botanical Spritz Mixer (Non-Alc)", category: "Bar & Florals", price: 690, photo: "1546171753-97d7676e4602", shape: "BOTTLE", accentHex: "#A8C88A", description: "Lime, mint and elderflower spritz syrup — just add soda." },
+  { slug: "estate-red", name: "Estate Reserve Red (750ml)", category: "Bar & Florals", price: 2290, photo: "1506377247377-2a5b3b417ebb", shape: "BOTTLE", accentHex: "#5A1A2A", description: "A structured Nashik Cabernet with dark cherry and cedar. 21+ only." },
+];
+
+export const hampers: Array<{
+  slug: string; name: string; tagline: string; description: string; price: number; photo: string;
+  category: string; occasions: string[]; featured?: boolean; items: string[];
+}> = [
+  { slug: "maison-noir-chocolate", name: "Maison Noir Chocolate Hamper", tagline: "Five expressions of fine cacao", category: "Chocolate", occasions: ["Birthday", "Anniversary", "Thank You"], price: 4590, photo: "1608755728617-aefab37d2edd", featured: true,
+    description: "A study in cacao, presented in our matte noir box: hand-painted truffles, single-origin shards, gianduja and a tin of drinking chocolate for later.",
+    items: ["truffle-assortment", "dark-shards", "gianduja-bar", "praline-box", "drinking-chocolate"] },
+  { slug: "the-tea-ceremony", name: "The Tea Ceremony", tagline: "Slow mornings, steeped well", category: "Tea & Coffee", occasions: ["Thank You", "Get Well", "Just Because"], price: 3890, photo: "1564890369478-c89ca6d9cde9", featured: true,
+    description: "First-flush Darjeeling, ceremonial matcha and silk sachets, paired with raw wildflower honey and butter cookies for the perfect pot.",
+    items: ["darjeeling-tin", "ceremonial-matcha", "silk-sachets", "wildflower-honey", "butter-cookie-tin"] },
+  { slug: "morning-ritual-coffee", name: "Morning Ritual Coffee Crate", tagline: "For the one who can't start without it", category: "Tea & Coffee", occasions: ["Birthday", "Corporate", "Thank You"], price: 4190,
+    photo: "1497935586351-b67a49e012bf",
+    description: "Single-estate beans, a complete espresso kit and a latte blend, with roasted almonds and brown-butter cookies on the side.",
+    items: ["estate-beans", "espresso-kit", "latte-blend", "roasted-almonds", "brown-butter-cookies"] },
+  { slug: "golden-hour-celebration", name: "Golden Hour Celebration", tagline: "Our most celebratory edit", category: "Celebration", occasions: ["Diwali", "Corporate", "Wedding"], price: 5490, photo: "1607344645866-009c320b63e0", featured: true,
+    description: "Gold-ribboned and generous: pralines, Parisian macarons, an amber candle duo, botanical spritz and rosemary almonds.",
+    items: ["praline-box", "parisian-macarons", "amber-candle-duo", "botanical-spritz", "roasted-almonds"] },
+  { slug: "spa-sanctuary", name: "Spa Sanctuary", tagline: "An evening off, boxed", category: "Wellness", occasions: ["Birthday", "Get Well", "Just Because"], price: 5290, photo: "1612817288484-6f916006741a", featured: true,
+    description: "Rosehip oil, jojoba serum, lavender soaps and a bath duo, finished with a fig and cedar candle to set the mood.",
+    items: ["rosehip-oil", "jojoba-serum", "lavender-soaps", "bath-body-duo", "fig-cedar-candle"] },
+  { slug: "cheesemongers-board", name: "The Cheesemonger's Board", tagline: "Everything but the board", category: "Gourmet", occasions: ["Anniversary", "Thank You", "Corporate"], price: 5890, photo: "1452195100486-9cc805987862",
+    description: "Clothbound cheddar, blue cheese with fig preserve, early-harvest olive oil, rosemary almonds and a reserve red.",
+    items: ["aged-cheddar", "blue-fig-pairing", "olive-oil", "roasted-almonds", "estate-red"] },
+  { slug: "parisian-patisserie", name: "Parisian Patisserie Box", tagline: "A morning in the 6th arrondissement", category: "Celebration", occasions: ["Birthday", "Just Because", "New Baby"], price: 3190, photo: "1569864358642-9d1684040f43",
+    description: "Twelve macarons, a pastel macaron tower, butter cookies, strawberry panna cotta and fresh brioche.",
+    items: ["parisian-macarons", "macaron-tower", "butter-cookie-tin", "panna-cotta-jars", "brioche-loaf"] },
+  { slug: "hearth-and-home", name: "Hearth & Home Candle Trio", tagline: "Three candles, one long evening", category: "Home", occasions: ["Diwali", "Christmas", "Just Because"], price: 4290, photo: "1594631252845-29fc4cc8cde9",
+    description: "Sandalwood, oud and fig-cedar candles with a tin of rooibos and heritage butter cookies.",
+    items: ["sandalwood-candle", "hearth-candle", "fig-cedar-candle", "rooibos-botanicals", "butter-cookie-tin"] },
+  { slug: "festive-kraft-classic", name: "Festive Kraft Classic", tagline: "Tied by hand, shared by many", category: "Celebration", occasions: ["Diwali", "Christmas", "Corporate"], price: 4490, photo: "1607469256872-48074e807b0a", featured: true,
+    description: "Our best-selling festive hamper: truffles, butter cookies, a spice atelier, raw honey, almonds and a sandalwood candle.",
+    items: ["truffle-assortment", "butter-cookie-tin", "spice-atelier", "wildflower-honey", "roasted-almonds", "sandalwood-candle"] },
+  { slug: "wedding-blessings", name: "Wedding Blessings", tagline: "For the beginning of everything", category: "Celebration", occasions: ["Wedding", "Anniversary"], price: 5990, photo: "1513201099705-a9746e1e201f",
+    description: "Garden roses, pralines, a macaron tower, wildflower honey and a sandalwood candle — sweet, fragrant and lasting.",
+    items: ["seasonal-posy", "praline-box", "macaron-tower", "wildflower-honey", "sandalwood-candle"] },
+  { slug: "new-parent-calm", name: "New Parent Calm Kit", tagline: "Gentle things for the first weeks", category: "Wellness", occasions: ["New Baby", "Get Well"], price: 3490, photo: "1631729371254-42c2892f0e6e",
+    description: "A soft bath duo and botanical soaps for the parents, rooibos for night feeds, honey and cookies for everyone.",
+    items: ["bath-body-duo", "botanical-soap-stack", "rooibos-botanicals", "wildflower-honey", "butter-cookie-tin"] },
+  { slug: "corporate-thank-you", name: "Corporate Thank-You Edit", tagline: "Polished, never generic", category: "Gourmet", occasions: ["Corporate", "Thank You"], price: 2690, photo: "1542843137-8791a6904d14",
+    description: "Single-estate coffee, a sea-salt dark trio, Earl Grey and rosemary almonds. Ideal for teams and clients.",
+    items: ["estate-beans", "sea-salt-trio", "earl-grey-tin", "roasted-almonds"] },
+  { slug: "gourmet-pantry", name: "Gourmet Pantry Collection", tagline: "For the cook who has everything", category: "Gourmet", occasions: ["Thank You", "Just Because", "Diwali"], price: 3990, photo: "1474979266404-7eaacbcd87c5",
+    description: "Cold-pressed olive oil, a Malabar spice atelier, smoked paprika, raw honey, brioche and roasted almonds.",
+    items: ["olive-oil", "spice-atelier", "smoked-paprika-set", "wildflower-honey", "brioche-loaf", "roasted-almonds"] },
+  { slug: "birthday-sweet-surprise", name: "Birthday Sweet Surprise", tagline: "Candles optional, sweets mandatory", category: "Celebration", occasions: ["Birthday"], price: 3290, photo: "1549465220-1a8b9238cd48",
+    description: "Parisian macarons, brown-butter cookies, milk chocolate squares, drinking chocolate and a hearth candle to make a wish on.",
+    items: ["parisian-macarons", "brown-butter-cookies", "milk-squares", "drinking-chocolate", "hearth-candle"] },
+  { slug: "anniversary-romance", name: "Anniversary Romance", tagline: "Roses, cacao and a good red", category: "Celebration", occasions: ["Anniversary", "Wedding"], price: 6290, photo: "1487530811176-3780de880c2d", featured: true,
+    description: "A garden posy, hand-painted truffles, estate reserve red, an amber candle duo and rosehip oil.",
+    items: ["seasonal-posy", "truffle-assortment", "estate-red", "amber-candle-duo", "rosehip-oil"] },
+  { slug: "self-care-sunday", name: "Self-Care Sunday", tagline: "Matcha, a candle, nowhere to be", category: "Wellness", occasions: ["Just Because", "Get Well", "Birthday"], price: 4390, photo: "1605651202774-7d573fd3f12d",
+    description: "Ceremonial matcha, a botanical soap stack, golden jojoba serum and a sandalwood candle.",
+    items: ["ceremonial-matcha", "botanical-soap-stack", "jojoba-serum", "sandalwood-candle"] },
+  { slug: "winter-warmth", name: "Winter Warmth", tagline: "A blanket in a box", category: "Home", occasions: ["Christmas", "Get Well", "Thank You"], price: 3590, photo: "1545048702-79362596cdc9",
+    description: "Drinking chocolate, heritage butter cookies, Earl Grey cream, a fig-cedar candle and florentine bark.",
+    items: ["drinking-chocolate", "butter-cookie-tin", "earl-grey-tin", "fig-cedar-candle", "florentine-bark"] },
+];
+
+// Sample reviews so ratings and the "Customers say" summary have something to show.
+export const sampleReviews: Array<{ hamper: string; reviewer: number; rating: number; body: string }> = [
+  { hamper: "maison-noir-chocolate", reviewer: 0, rating: 5, body: "The truffles were stunning and the noir box felt genuinely premium. Arrived a day early, perfectly packed." },
+  { hamper: "maison-noir-chocolate", reviewer: 1, rating: 5, body: "Worth every rupee. My sister said it was the nicest gift she got this year. The packaging is lovely." },
+  { hamper: "maison-noir-chocolate", reviewer: 2, rating: 4, body: "Excellent chocolate, especially the dark shards. Slightly pricey but the presentation justifies it." },
+  { hamper: "maison-noir-chocolate", reviewer: 3, rating: 5, body: "Gift message was printed on a beautiful card. Delivery was on time and nothing had melted." },
+  { hamper: "spa-sanctuary", reviewer: 0, rating: 5, body: "Smells incredible the moment you open it. The rosehip oil is now part of my routine." },
+  { hamper: "spa-sanctuary", reviewer: 2, rating: 4, body: "Lovely, thoughtful selection. Packing was beautiful though delivery took an extra day." },
+  { hamper: "spa-sanctuary", reviewer: 3, rating: 5, body: "Sent this to a friend recovering from surgery and she adored it. Great value for the quality." },
+  { hamper: "festive-kraft-classic", reviewer: 1, rating: 5, body: "Ordered twelve for our office for Diwali. Every one arrived intact and on the same day." },
+  { hamper: "festive-kraft-classic", reviewer: 2, rating: 4, body: "Good mix of sweet and savoury. The kraft box is simple but elegant." },
+  { hamper: "festive-kraft-classic", reviewer: 3, rating: 4, body: "Nice hamper, the candle was the highlight. Cookies were a little crumbly in transit." },
+  { hamper: "the-tea-ceremony", reviewer: 0, rating: 5, body: "The Darjeeling is exceptional. Honey and cookies were a lovely touch." },
+  { hamper: "the-tea-ceremony", reviewer: 1, rating: 4, body: "Beautiful presentation. Would love a larger matcha tin." },
+  { hamper: "anniversary-romance", reviewer: 3, rating: 5, body: "The roses were fresh and the wine was excellent. Made our anniversary special." },
+];
