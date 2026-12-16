@@ -25,7 +25,7 @@ export function HeaderClient({ user }: { user: U }) {
   useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 24));
 
   return (
-    <header className={`sticky top-0 z-30 transition-colors duration-500 ${scrolled ? "bg-alabaster/90 backdrop-blur-md border-b border-sand/70" : "bg-alabaster/0 border-b border-transparent"}`}>
+    <header className={`sticky top-0 z-30 transition-colors duration-500 ${scrolled ? "bg-cream/85 backdrop-blur-md border-b border-sand/70" : "bg-transparent border-b border-transparent"}`}>
       <div className="bg-espresso text-alabaster/90 text-center text-[11px] tracking-[0.22em] uppercase py-2">
         Complimentary delivery above ₹2,500 · Send one order to up to five addresses
       </div>

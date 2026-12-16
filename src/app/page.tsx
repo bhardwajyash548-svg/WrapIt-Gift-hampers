@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { HamperCard } from "@/components/HamperCard";
+import { HeroDecor } from "@/components/ui/HeroDecor";
 import { Reveal, StaggerText } from "@/components/ui/Reveal";
 import { db } from "@/lib/db";
 import { OCCASIONS, unsplash } from "@/lib/rules";
@@ -19,9 +20,16 @@ export default async function Home() {
   return (
     <>
       {/* Hero */}
+      <div className="relative isolate">
+      <HeroDecor />
       <section className="container-luxe grid items-center gap-14 pb-24 pt-12 lg:grid-cols-[1.05fr_1fr] lg:pt-20">
         <div>
-          <Reveal y={12}><p className="eyebrow">Hand-assembled luxury gifting</p></Reveal>
+          <Reveal y={12}>
+            <p className="eyebrow flex items-center gap-3 !text-gold-deep">
+              <span className="h-px w-10 bg-gradient-to-r from-transparent to-gold" aria-hidden />
+              Hand-assembled luxury gifting
+            </p>
+          </Reveal>
           <StaggerText text="Gifting, quietly perfected." className="mt-6 text-[56px] leading-[0.98] sm:text-[84px] lg:text-[104px]" />
           <Reveal delay={0.5}>
             <p className="mt-8 max-w-md text-[17px] leading-relaxed text-taupe">
@@ -34,22 +42,23 @@ export default async function Home() {
           </Reveal>
         </div>
         <div className="relative h-[520px] sm:h-[620px]">
-          <Reveal delay={0.15} className="absolute right-0 top-0 h-[78%] w-[72%] overflow-hidden">
+          <Reveal delay={0.15} className="absolute right-0 top-0 h-[78%] w-[72%] overflow-hidden shadow-[0_40px_80px_-40px_rgba(60,40,20,0.55)]">
             <Image src={unsplash("1608755728617-aefab37d2edd", 1400)} alt="Black-wrapped gift boxes with dried florals" fill priority sizes="(min-width:1024px) 36vw, 70vw" className="object-cover" />
           </Reveal>
-          <Reveal delay={0.35} className="absolute bottom-0 left-0 h-[52%] w-[50%] overflow-hidden border-[10px] border-alabaster">
+          <Reveal delay={0.35} className="absolute bottom-0 left-0 h-[52%] w-[50%] overflow-hidden border-[10px] border-cream shadow-[0_30px_60px_-30px_rgba(60,40,20,0.5)] outline outline-1 outline-gold/40">
             <Image src={unsplash("1481391319762-47dff72954d9", 900)} alt="An assortment of hand-painted truffles" fill sizes="(min-width:1024px) 25vw, 50vw" className="object-cover" />
           </Reveal>
-          <Reveal delay={0.55} className="absolute bottom-[6%] right-[6%] w-[44%] bg-alabaster p-5">
-            <p className="eyebrow">This season</p>
+          <Reveal delay={0.55} className="frame-gold absolute bottom-[6%] right-[6%] w-[44%] px-6 py-6">
+            <p className="eyebrow !text-gold-deep">This season</p>
             <p className="mt-2 font-display text-2xl leading-tight">The Maison Noir Chocolate Hamper</p>
-            <Link href="/hampers/maison-noir-chocolate" className="mt-3 inline-block text-xs uppercase tracking-[0.2em] underline underline-offset-4 hover:text-gold">Discover</Link>
+            <Link href="/hampers/maison-noir-chocolate" className="mt-3 inline-block text-xs uppercase tracking-[0.2em] underline decoration-gold underline-offset-4 hover:text-gold-deep">Discover</Link>
           </Reveal>
         </div>
       </section>
+      </div>
 
       {/* Occasions */}
-      <section className="border-y border-sand bg-ivory/60">
+      <section className="border-y border-gold/25 bg-champagne/50 backdrop-blur-[2px]">
         <div className="container-luxe flex gap-8 overflow-x-auto py-6 text-[12px] uppercase tracking-[0.22em] [scrollbar-width:none]">
           <span className="shrink-0 text-taupe">Shop by occasion</span>
           {OCCASIONS.map((o) => (
