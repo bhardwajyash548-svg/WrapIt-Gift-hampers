@@ -6,7 +6,7 @@ import { thumb, type CameraPreset, type StudioBox, type StudioItem } from "./typ
 
 // CSS-only 2.5D box used when WebGL is unavailable (or the visitor opts out of 3D).
 const VIEWS: Record<CameraPreset, { rotateX: number; rotateZ: number; scale: number; x: number; y: number }> = {
-  studio: { rotateX: 56, rotateZ: -24, scale: 0.92, x: 0, y: 10 },
+  studio: { rotateX: 56, rotateZ: -24, scale: 0.82, x: -10, y: -10 },
   flatlay: { rotateX: 0, rotateZ: 0, scale: 0.95, x: 0, y: 0 },
   card: { rotateX: 48, rotateZ: -8, scale: 1.55, x: -120, y: -70 },
 };
@@ -55,7 +55,7 @@ export function Fallback25D({ box, items, preset, cardText }: { box: StudioBox; 
         {/* gift card */}
         <div
           className="absolute flex flex-col items-center justify-center border bg-[#FBF8F3] p-3 text-center shadow-lg"
-          style={{ width: 150, height: 100, right: -10, bottom: -125, borderColor: box.accentHex, transform: "translateZ(30px) rotateX(-60deg)" }}
+          style={{ width: 140, height: 96, right: 24, bottom: -112, borderColor: box.accentHex, transform: "translateZ(30px) rotateX(-60deg)" }}
         >
           <p className="font-display text-lg italic leading-none">For you</p>
           <p className="mt-1 line-clamp-3 font-display text-[11px] leading-tight">{cardText || "A little something, chosen with care."}</p>

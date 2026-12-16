@@ -104,14 +104,14 @@ export function Studio({ boxes, items }: { boxes: StudioBox[]; items: StudioItem
             fallback
           ) : null}
 
-          <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between p-4">
+          <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-3">
             <div className="pointer-events-auto flex flex-wrap gap-1 bg-alabaster/85 p-1 backdrop-blur" role="group" aria-label="Camera view">
               {CAMERA_PRESETS.map((p) => (
                 <button
                   key={p.id}
                   onClick={() => setPreset(p.id)}
                   aria-pressed={preset === p.id}
-                  className={`px-3 py-1.5 text-[10px] uppercase tracking-[0.18em] transition-colors ${preset === p.id ? "bg-espresso text-alabaster" : "hover:bg-sand"}`}
+                  className={`whitespace-nowrap px-2.5 py-1.5 text-[10px] uppercase tracking-[0.16em] transition-colors ${preset === p.id ? "bg-espresso text-alabaster" : "hover:bg-sand"}`}
                 >
                   {p.label}
                 </button>
@@ -119,7 +119,7 @@ export function Studio({ boxes, items }: { boxes: StudioBox[]; items: StudioItem
             </div>
             <button
               onClick={() => setMode((m) => (m === "3d" ? "css" : hasWebGL() ? "3d" : "css"))}
-              className="pointer-events-auto bg-alabaster/85 px-3 py-2 text-[10px] uppercase tracking-[0.18em] backdrop-blur hover:bg-sand"
+              className="pointer-events-auto whitespace-nowrap bg-alabaster/85 px-3 py-2 text-[10px] uppercase tracking-[0.18em] backdrop-blur hover:bg-sand"
             >
               {mode === "3d" ? "2.5D view" : "3D view"}
             </button>
