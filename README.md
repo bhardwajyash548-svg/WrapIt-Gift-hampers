@@ -2,8 +2,10 @@
 
 A bespoke gift-hamper boutique: curated hampers, a 3D build-your-own studio, send-to-many checkout, AI gift messages and AI review summaries.
 
-- **Live URL:** _not deployed yet — add the Vercel URL here after deploying (see “Deploying” below)_
+- **Live URL:** https://wrapit-gift-hampers.vercel.app
 - **GitHub URL:** https://github.com/bhardwajyash548-svg/WrapIt-Gift-hampers
+
+> On the live site the demo **user** account works as listed below; the **admin** password is different from the local default and is not published.
 
 ## Tech stack
 
