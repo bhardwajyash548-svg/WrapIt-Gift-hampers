@@ -2,10 +2,13 @@
 
 A bespoke gift-hamper boutique: curated hampers, a 3D build-your-own studio, send-to-many checkout, AI gift messages and AI review summaries.
 
-- **Live URL:** _not deployed yet — add your Vercel URL here_
-- **GitHub URL:** _add your repository URL here_
+- **Live URL:** _not deployed yet — add the Vercel URL here after deploying (see “Deploying” below)_
+- **GitHub URL:** https://github.com/bhardwajyash548-svg/WrapIt-Gift-hampers
 
 ## Tech stack
+
+**Database:** PostgreSQL (Neon / Supabase compatible; locally `prisma dev`), accessed through Prisma 7.
+
 
 | Layer | Choice |
 |---|---|
@@ -100,7 +103,11 @@ See `PLAN.md` for the build order and `CLAUDE.md` for project rules.
 1. Create a Neon database. Set `DATABASE_URL` (pooled) and `DIRECT_URL` (direct).
 2. Set `NEXTAUTH_SECRET` (`openssl rand -base64 32`), `NEXTAUTH_URL` (your domain) and optionally `GEMINI_API_KEY` in Vercel project env.
 3. Run `npm run db:deploy && npm run db:seed` once against the production DB.
-4. Never commit `.env`. Rotate any key that was ever pasted into a chat or log.
+4. Never commit `.env` (it is git-ignored, and only `.env.example` with empty values is tracked). Rotate any key that was ever pasted into a chat or log.
+
+## Session logs
+
+Claude Code session exports go in `logs/`. Before committing them, scrub secrets (`GEMINI_API_KEY`, `NEXTAUTH_SECRET`, `DATABASE_URL`, passwords).
 
 ## Known limitations
 
